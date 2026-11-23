@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-night text-parchment font-sans antialiased; }
+:focus-visible { outline: 2px solid #D9A441; outline-offset: 3px; }
+
+/* ciel étoilé, CSS pur */
+.stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 20%, #F6EBD9 60%, transparent),
+    radial-gradient(1px 1px at 78% 12%, #D9A441 60%, transparent),
+    radial-gradient(1.5px 1.5px at 55% 65%, #F6EBD9 50%, transparent),
+    radial-gradient(1px 1px at 30% 82%, #F6EBD9 50%, transparent),
+    radial-gradient(1px 1px at 90% 70%, #D9A441 60%, transparent),
+    radial-gradient(ellipse at 50% 30%, #52204d 0%, #1E0A1F 70%);
+}
+.twinkle { animation: tw 5s ease-in-out infinite alternate; }
+@keyframes tw { from { opacity: .55 } to { opacity: 1 } }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* motif étoile à 8 branches (zellige), pur SVG */
+.zellij {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23D9A441' stroke-opacity='.28'%3E%3Crect x='11' y='11' width='22' height='22'/%3E%3Crect x='11' y='11' width='22' height='22' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E");
+}
+.plank { height: 14px; border-radius: 2px; background: linear-gradient(#D9A441, #7a5f2b); box-shadow: 0 16px 20px -8px rgba(0,0,0,.7); }
+
+.text-gold { background: linear-gradient(180deg, #F3D68E, #C48A2C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 72px; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.2s .6s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
