@@ -3,13 +3,18 @@ import { Search } from "lucide-react";
 import { useShelves } from "@/hooks/useShelves";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Skeleton, ErrorState } from "@/components/ui";
+import { useLibrary } from "./LibraryContext";
+import { addCountry } from "@/services/local-additions";
 import Shelf from "./Shelf";
+import AddCountryDialog from "./AddCountryDialog";
 
 /** La bibliothèque: recherche, filtre par continent, étagères défilables. */
 export default function LibraryBrowser() {
   const { data, isLoading, isError, refetch } = useShelves();
   const [query, setQuery] = useState("");
   const [continent, setContinent] = useState("all");
+  const [adding, setAdding] = useState(false);
+  const { open } = useLibrary();
   const q = useDebounce(query, 200).trim().toLowerCase();
 
   const shelves = useMemo(() => (data ?? [])
@@ -36,10 +41,27 @@ export default function LibraryBrowser() {
             className="min-h-[44px] w-full rounded-full border border-brass/40 bg-black/20 pl-11 pr-4 placeholder:text-parchment/50 focus:border-brass" />
         </label>
       </div>
-      {data && <p className="mb-6 text-sm text-parchment/70">{countries} {countries === 1 ? "country" : "countries"} · {cities} {cities === 1 ? "city" : "cities"} and growing</p>}
+      {data && (
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-parchment/70">{countries} {countries === 1 ? "country" : "countries"} · {cities} {cities === 1 ? "city" : "cities"} and growing</p>
+          <button onClick={() => setAdding(true)} className="min-h-[44px] rounded-full bg-brass px-6 font-semibold text-night hover:brightness-110">+ Add a country</button>
+        </div>
+      )}
+      {adding && data && (
+        <AddCountryDialog
+          shelves={data}
+          defaultShelf={continent === "all" ? undefined : continent}
+          onClose={() => setAdding(false)}
+          onAdd={(shelfSlug, name) => {
+            const id = addCountry(shelfSlug, name);
+            setAdding(false); setQuery(""); setContinent("all");
+            open(id); // le nouveau livre s'ouvre pour qu'on y ajoute des chapitres
+          }}
+        />
+      )}
 
       {isLoading && <><Skeleton className="mb-8 h-72 w-full" /><Skeleton className="h-72 w-full" /></>}
-      {shelves.map((s) => <Shelf key={s.id} shelf={s} />)}
+      {shelves.map((s) => <Shelf key={s.id} shelf={s} showSoon={!q} />)}
       {data && shelves.length === 0 && <p className="py-16 text-center font-display text-xl italic">No book matches “{query}”.</p>}
     </div>
   );
