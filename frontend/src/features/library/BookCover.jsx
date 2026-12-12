@@ -1,33 +1,25 @@
-import { continentOf } from "./continents";
-
 const TILTS = [-1.5, 1, -0.6]; // petite inclinaison, comme sur la maquette
+const ART = "/images/cover-art.jpg"; // illustration de couverture (sans titre): le nom du pays est écrit par-dessus
 
-/** Couverture rigide: couleur du continent, cadre doré, emblème, nom du pays (et rien d'autre). */
-export default function BookCover({ book, continent, index = 0 }) {
-  const c = continentOf(continent);
+/** Couverture rigide illustrée: l'image + le nom du pays (et son nom arabe). */
+export default function BookCover({ book, index = 0 }) {
   const long = book.name.length > 9;
   return (
     <div
-      className="relative block h-[290px] w-[200px] shrink-0 rounded-l-[3px] rounded-r-[10px] [box-shadow:12px_14px_26px_rgba(40,22,8,.45),inset_10px_0_12px_rgba(0,0,0,.35)]"
-      style={{
-        background: `linear-gradient(100deg, ${c.dark}, ${c.color} 14%, ${c.color} 88%, ${c.dark})`,
-        transform: `rotate(${TILTS[index % TILTS.length]}deg)`,
-        transformOrigin: "bottom center",
-      }}
+      className="relative block h-[290px] w-[200px] shrink-0 rounded-l-[3px] rounded-r-[10px] [box-shadow:12px_14px_26px_rgba(40,22,8,.45)]"
+      style={{ transform: `rotate(${TILTS[index % TILTS.length]}deg)`, transformOrigin: "bottom center" }}
     >
       {/* tranche des pages */}
       <span className="absolute -right-[7px] bottom-1.5 top-1.5 w-[9px] rounded-r-[3px] shadow-[2px_3px_5px_rgba(0,0,0,.3)] [background:repeating-linear-gradient(#FFFDF7_0_2px,#D8CBA8_2px_3px)]" aria-hidden />
-      {/* cadre doré */}
-      <span className="pointer-events-none absolute inset-[14px] left-[22px] rounded-[2px] border-2 border-[#D9B88A] [box-shadow:0_0_0_1px_rgba(217,184,138,.4)]" aria-hidden />
+      <img src={book.cover ?? ART} alt="" className="absolute inset-0 h-full w-full rounded-l-[3px] rounded-r-[10px] object-cover" draggable="false" />
+      {/* reliure sombre à gauche + léger reflet */}
+      <span className="pointer-events-none absolute inset-y-0 left-0 w-[16px] rounded-l-[3px] bg-gradient-to-r from-black/50 via-black/15 to-transparent" aria-hidden />
+      <span className="pointer-events-none absolute inset-0 rounded-l-[3px] rounded-r-[10px] [box-shadow:inset_0_0_0_1px_rgba(255,255,255,.15)]" aria-hidden />
 
-      <div className="absolute inset-x-[30px] inset-y-0 flex flex-col items-center justify-center text-center">
-        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#E9CF93" strokeWidth="1.5" aria-hidden>
-          <circle cx="23" cy="23" r="18" />
-          <path d="M23 5v36M5 23h36M12 12l22 22M34 12L12 34" opacity=".6" />
-        </svg>
-        <h3 className={`mt-9 break-words font-display font-bold uppercase leading-tight tracking-[.04em] text-[#E9CF93] ${long ? "text-[22px]" : "text-[28px]"}`}>{book.name}</h3>
-        {book.nameAr && <p className="mt-1 font-arabic text-[26px] leading-tight text-[#E9CF93]">{book.nameAr}</p>}
-        <span className="mt-3 w-[70px] border-t border-[#D9B88A]" aria-hidden />
+      {/* nom du pays, à la place de l'ancien titre */}
+      <div className="absolute left-[46px] right-[14px] top-[50px] flex flex-col items-center text-center [text-shadow:0_1px_0_rgba(255,236,214,.55)]">
+        <h3 className={`break-words font-display font-bold uppercase leading-tight tracking-[.06em] text-[#4A1A4F] ${long ? "text-[21px]" : "text-[29px]"}`}>{book.name}</h3>
+        {book.nameAr && <p className="mt-0.5 font-arabic text-[26px] leading-tight text-[#4A1A4F]">{book.nameAr}</p>}
       </div>
     </div>
   );
