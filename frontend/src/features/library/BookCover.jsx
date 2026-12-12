@@ -1,25 +1,29 @@
-const TILTS = [-1.5, 1, -0.6]; // petite inclinaison, comme sur la maquette
-const ART = "/images/cover-art.jpg"; // illustration de couverture (sans titre): le nom du pays est écrit par-dessus
+import { themeOf } from "./colors";
 
-/** Couverture rigide illustrée: l'image + le nom du pays (et son nom arabe). */
+const TILTS = [-1.5, 1, -0.6]; // petite inclinaison sur l'étagère
+
+/** Couverture rigide: arche sur un coucher de soleil, drapeau, nom arabe et nom du pays (rien d'autre). */
 export default function BookCover({ book, index = 0 }) {
-  const long = book.name.length > 9;
+  const t = themeOf(book.name);
+  const long = book.name.length > 10;
   return (
     <div
-      className="relative block h-[290px] w-[200px] shrink-0 rounded-l-[3px] rounded-r-[10px] [box-shadow:12px_14px_26px_rgba(40,22,8,.45)]"
-      style={{ transform: `rotate(${TILTS[index % TILTS.length]}deg)`, transformOrigin: "bottom center" }}
+      style={{ background: `linear-gradient(155deg, ${t.from}, ${t.to})`, transform: `rotate(${TILTS[index % TILTS.length]}deg)`, transformOrigin: "bottom center" }}
+      className="zellij relative block h-[290px] w-[200px] shrink-0 overflow-hidden rounded-l-[3px] rounded-r-xl shadow-[0_16px_32px_rgba(0,0,0,.55)]"
     >
-      {/* tranche des pages */}
-      <span className="absolute -right-[7px] bottom-1.5 top-1.5 w-[9px] rounded-r-[3px] shadow-[2px_3px_5px_rgba(0,0,0,.3)] [background:repeating-linear-gradient(#FFFDF7_0_2px,#D8CBA8_2px_3px)]" aria-hidden />
-      <img src={book.cover ?? ART} alt="" className="absolute inset-0 h-full w-full rounded-l-[3px] rounded-r-[10px] object-cover" draggable="false" />
-      {/* reliure sombre à gauche + léger reflet */}
-      <span className="pointer-events-none absolute inset-y-0 left-0 w-[16px] rounded-l-[3px] bg-gradient-to-r from-black/50 via-black/15 to-transparent" aria-hidden />
-      <span className="pointer-events-none absolute inset-0 rounded-l-[3px] rounded-r-[10px] [box-shadow:inset_0_0_0_1px_rgba(255,255,255,.15)]" aria-hidden />
+      <span className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-brass/90 to-brass/20" aria-hidden />
+      <span className="pointer-events-none absolute inset-2 left-4 rounded-md border border-brass/70" aria-hidden />
+      <span className="pointer-events-none absolute inset-[14px] left-[22px] rounded-sm border border-brass/30" aria-hidden />
 
-      {/* nom du pays, à la place de l'ancien titre */}
-      <div className="absolute left-[46px] right-[14px] top-[50px] flex flex-col items-center text-center [text-shadow:0_1px_0_rgba(255,236,214,.55)]">
-        <h3 className={`break-words font-display font-bold uppercase leading-tight tracking-[.06em] text-[#4A1A4F] ${long ? "text-[21px]" : "text-[29px]"}`}>{book.name}</h3>
-        {book.nameAr && <p className="mt-0.5 font-arabic text-[26px] leading-tight text-[#4A1A4F]">{book.nameAr}</p>}
+      <div className="absolute inset-x-[19%] top-[9%] h-[47%] overflow-hidden rounded-t-full border border-brass/80 bg-night">
+        <img src={book.coverImage ?? "/images/cover-sunset.jpg"} alt="" loading="lazy" className="h-full w-full object-cover" style={{ filter: `hue-rotate(${t.hue}deg) saturate(1.1)` }} />
+        <span className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent" aria-hidden />
+        <span className="absolute bottom-1 left-1/2 -translate-x-1/2 text-xl" aria-hidden>{book.flag}</span>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-[10%] px-5 text-center">
+        {book.nameAr && <p className="font-arabic text-2xl leading-none text-brass">{book.nameAr}</p>}
+        <h3 className={`mt-1 font-display font-bold leading-tight ${long ? "text-lg" : "text-2xl"}`}>{book.name}</h3>
       </div>
     </div>
   );
