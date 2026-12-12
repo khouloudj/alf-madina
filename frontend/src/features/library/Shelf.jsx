@@ -4,6 +4,7 @@ import { useLibrary } from "./LibraryContext";
 import { continentOf } from "./continents";
 import BookCover from "./BookCover";
 import Spine from "./Spine";
+import { spineColorsOf } from "./colors";
 
 import { SOON, norm } from "./soon";
 
@@ -11,7 +12,7 @@ import { SOON, norm } from "./soon";
 function SpineBook({ book, index, tilt = 0, onOpen }) {
   return (
     <button onClick={() => onOpen(book)} className="shrink-0 snap-start transition-transform duration-200 hover:-translate-y-2.5 focus-visible:-translate-y-2.5" aria-label={`Open the book ${book.name}`}>
-      <Spine name={book.name} index={index} tilt={tilt} />
+      <Spine name={book.name} index={index} tilt={tilt} colors={spineColorsOf(book.name)} />
     </button>
   );
 }
@@ -24,8 +25,9 @@ export default function Shelf({ shelf, showSoon = true }) {
   const [before, after] = showSoon ? SOON[shelf.slug] ?? [[], []] : [[], []];
 
   // Livres de la base (Tunisia, Syria): grande couverture. Pays ajoutés: dos de livre.
-  const covers = shelf.books.filter((b) => !b.local);
-  const added = shelf.books.filter((b) => b.local);
+  const isSpine = (b) => b.local || b.spine; // pays ajouté dans le navigateur, ou "spine: true" dans db.js
+  const covers = shelf.books.filter((b) => !isSpine(b));
+  const added = shelf.books.filter(isSpine);
   const slotted = new Set();
   const slot = (nm, i, tilt = 0) => {
     const b = added.find((x) => norm(x.name) === norm(nm));

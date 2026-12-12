@@ -13,8 +13,6 @@ export const db = {
   countries: [
     { id: "tn", continentId: "af", slug: "tunisia", name: "Tunisia", nameAr: "تونس", flag: "🇹🇳", description: "Where the desert meets the sea." },
     // spine: true = dos de livre. Il prend la place de son dos "soon" s'il y en a un.
-    { id: "ma", continentId: "af", slug: "morocco", name: "Morocco", nameAr: "المغرب", flag: "🇲🇦", description: "Where the mountains meet the ocean.", spine: true },
-    { id: "eg", continentId: "af", slug: "egypt", name: "Egypt", nameAr: "مصر", flag: "🇪🇬", description: "The gift of the Nile.", spine: true },
     { id: "sy", continentId: "as", slug: "syria", name: "Syria", nameAr: "سوريا", flag: "🇸🇾", description: "A coast of old stories and new harbours." },
   ],
   cities: [

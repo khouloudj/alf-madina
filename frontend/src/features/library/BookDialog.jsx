@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useLibrary } from "./LibraryContext";
-import { continentOf } from "./continents";
+import { bookColor } from "./colors";
 import { addCity, setCityImage } from "@/services/local-additions";
 import { fileToDataUrl } from "./imageUpload";
 import ImageSlot from "./ImageSlot";
@@ -196,7 +196,7 @@ export default function BookDialog() {
 
             <div className="flex flex-col items-center gap-3.5">
               {/* Couverture (plum) autour des deux pages */}
-              <div style={{ backgroundColor: continentOf(book.continent).dark }} className="zellij rounded-l-lg rounded-r-2xl px-[18px] py-4 shadow-[0_24px_50px_rgba(0,0,0,.6),inset_0_0_0_3px_rgba(217,164,65,.6)]">
+              <div style={{ backgroundColor: bookColor(book) }} className="zellij rounded-l-lg rounded-r-2xl px-[18px] py-4 shadow-[0_24px_50px_rgba(0,0,0,.6),inset_0_0_0_3px_rgba(217,164,65,.6)]">
                 <div className="flex flex-wrap justify-center">
                   {shown.map((p, i) => (
                     <div
